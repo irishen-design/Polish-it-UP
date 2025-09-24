@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polish it UP</title>
+    <link rel="stylesheet" href="index.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "@google/genai": "https://esm.sh/@google/genai@1.0.0"
+        }
+      }
+    </script>
+</head>
+<body>
+    <div class="app-container">
+        <aside id="controls">
+            <header>
+                <h1>Polish it UP</h1>
+                <p>Upload a base image and use the parameters below to refine your image.</p>
+            </header>
+            <form id="generation-form">
+                <h2>Parameters</h2>
+
+                <section class="control-section">
+                    <label for="presets-select">Presets</label>
+                    <select id="presets-select">
+                        <option value="">Select a preset...</option>
+                        <option value="tokyo-realism">Exterior Day (Tokyo realism)</option>
+                        <option value="board-clay">Board-ready Clay</option>
+                    </select>
+                </section>
+
+                <section class="control-section">
+                    <label for="image-upload">Base Image <span class="required">*</span></label>
+                    <div id="image-preview-container" aria-live="polite">
+                        <img id="image-preview" src="" alt="Preview of uploaded image" class="hidden">
+                        <span id="upload-placeholder">Click to upload base image</span>
+                    </div>
+                    <input type="file" id="image-upload" accept="image/*" required>
+                </section>
+
+                <section class="control-section">
+                    <label for="extra-refs-upload">Extra Refs (up to 3)</label>
+                    <div id="extra-refs-preview-container" aria-live="polite">
+                         <span id="extra-refs-placeholder">Click to upload references</span>
+                    </div>
+                    <input type="file" id="extra-refs-upload" accept="image/*" multiple>
+                </section>
+
+                <section class="control-section">
+                    <label for="style-mode-select">Style Mode</label>
+                    <select id="style-mode-select">
+                        <option value="photoreal">Photoreal</option>
+                        <option value="clay_AO">Clay AO</option>
+                        <option value="watercolor_board">Watercolor Board</option>
+                        <option value="competition_isometric">Competition Isometric</option>
+                    </select>
+                </section>
+
+                <section class="control-section">
+                    <label for="lighting-select">Lighting</label>
+                    <select id="lighting-select">
+                        <option value="overcast">Overcast</option>
+                        <option value="soft_sunny">Soft Sunny</option>
+                        <option value="golden_hour">Golden Hour</option>
+                        <option value="blue_hour">Blue Hour</option>
+                        <option value="interior_evening">Interior Evening</option>
+                    </select>
+                </section>
+
+                <section class="control-section">
+                    <label for="materials-input">Materials</label>
+                    <input type="text" id="materials-input" class="text-input" placeholder="e.g., red brick, oak wood">
+                </section>
+
+                <section class="control-section">
+                    <label for="context-elements-input">Context Elements</label>
+                    <input type="text" id="context-elements-input" class="text-input" placeholder="e.g., oak trees, people walking">
+                </section>
+
+                <section class="control-section">
+                    <label for="atmosphere-select">Atmosphere</label>
+                    <select id="atmosphere-select">
+                        <option value="clean">Clean</option>
+                        <option value="slight_haze">Slight Haze</option>
+                        <option value="rainy">Rainy</option>
+                        <option value="after_rain_wet_surfaces">After Rain (Wet Surfaces)</option>
+                    </select>
+                </section>
+
+                <section class="control-section">
+                    <label for="camera-tone-select">Camera Tone</label>
+                    <select id="camera-tone-select">
+                        <option value="neutral">Neutral</option>
+                        <option value="wide_dynamic_range">Wide Dynamic Range</option>
+                        <option value="cinematic_contrast">Cinematic Contrast</option>
+                        <option value="low_contrast_matte">Low Contrast Matte</option>
+                    </select>
+                </section>
+                
+                <section class="control-section">
+                    <label for="output-aspect-select">Output Aspect</label>
+                    <select id="output-aspect-select">
+                        <option value="match_input">Match Input</option>
+                        <option value="16:9">16:9</option>
+                        <option value="4:3">4:3</option>
+                        <option value="A3_landscape">A3 Landscape</option>
+                        <option value="A1_board_crop">A1 Board Crop</option>
+                    </select>
+                </section>
+
+                <section class="control-section">
+                    <label for="notes-input">Notes</label>
+                    <textarea id="notes-input" class="text-input" rows="4" placeholder="Additional instructions..."></textarea>
+                </section>
+                
+                <section class="control-section checkbox-section">
+                    <input type="checkbox" id="scale-sanity-checkbox" checked>
+                    <label for="scale-sanity-checkbox">Scale Sanity Check</label>
+                </section>
+
+                <button type="submit" id="generate-btn" disabled>Generate</button>
+            </form>
+        </aside>
+        <main id="gallery-container">
+            <div id="image-gallery">
+                <div id="gallery-placeholder">
+                    <h2>Your finished image will appear here</h2>
+                    <p>Upload a base image and set parameters to get started.</p>
+                </div>
+            </div>
+            <div id="loader" class="hidden">
+                <div class="spinner"></div>
+                <p>Finishing image... this may take a moment.</p>
+            </div>
+        </main>
+    </div>
+    <script type="module" src="index.tsx"></script>
+</body>
+</html>
